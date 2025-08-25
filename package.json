@@ -1,0 +1,29 @@
+{
+  "name": "upoquiz",
+  "version": "1.0.0",
+  "description": "ti prego funziona",
+  "main": "db.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "Lorenzo Paleari",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "csurf": "^1.11.0",
+    "express": "^4.21.1",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.3",
+    "page": "^1.11.6",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "upoquiz": "file:"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

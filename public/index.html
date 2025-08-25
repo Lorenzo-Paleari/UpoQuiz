@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPO Quest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/page/page.js"></script>
+    <link rel="icon" type="image/x-icon" href="/immagini/favicon.ico">
+</head>
+<body>
+    <nav class="navbar">
+        <div>
+            <a href="\" class="NomeSito"><i class="fas fa-graduation-cap"></i> UPO Quest</a>
+        </div>
+        <div class="navbar-buttons">
+            <button id="login-btn"><i class="fas fa-sign-in-alt"></i> Accedi</button>
+            <button id="register-btn"><i class="fas fa-user-plus"></i> Registrati</button>
+            <button id="personal-area-btn"><i class="fas fa-user"></i> Area Personale</button>
+            <button id="return-to-quiz-btn"><i class="fas fa-arrow-left"></i> Torna ai Quiz</button>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+    
+    <div id="Home">
+        <header id="welcome-section">
+            <h1 class="title">Benvenuto in UPO Quest</h1>
+            <p>Scegli una materia e metti alla prova le tue conoscenze!</p>
+        </header>
+        <div id="subjects-container" class="grid-subjects">
+            <div class="subject">
+                <i class="fas fa-code fa-3x mb-3"></i>
+                <h3>Programmazione Web</h3>
+              </div>
+              <div class="subject">
+                <i class="fas fa-desktop fa-3x mb-3"></i>
+                <h3>Sistemi Operativi</h3>
+              </div>
+              <div class="subject">
+                <i class="fas fa-sitemap fa-3x mb-3"></i>
+                <h3>Algoritmi</h3>
+              </div>
+              <div class="subject">
+                <i class="fas fa-network-wired fa-3x mb-3"></i>
+                <h3>Reti</h3>
+              </div>
+        </div>
+
+        <button id="add-question-btn" class="add-question-btn hidden">+</button>
+
+        <div id="question-modal-overlay" class="hidden"> <!-- blocco trasparente -->
+            <div id="add-question-modal"> <!-- blocco bianco -->
+                <button class="close-modal">&times;</button> <!-- &times; crea una x piu carina -->
+                <form id="new-question-form"> 
+                    <h2>Aggiungi Nuova Domanda</h2>
+        
+                    <div class="form-group">
+                        <label for="subject-select">Seleziona Materia</label>
+                        <select id="subject-select" required>
+                            <option value="" disabled selected>Seleziona Materia</option>
+                            <option value="1">Programmazione Web</option>
+                            <option value="2">Sistemi Operativi</option>
+                            <option value="3">Algoritmi</option>
+                            <option value="4">Reti</option>
+                        </select>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="question-text">Testo della Domanda</label>
+                        <textarea id="question-text" placeholder="Inserisci il testo della domanda" required></textarea>
+                    </div>
+        
+                    <div class="answers-container">
+                        <h3>Risposte (spunta quella corretta)</h3>
+                        <div class="answer-group">
+                            <input type="text" id="answer-1" placeholder="Risposta 1" required>
+                            <label>
+                                <input type="radio" name="correct-answer" id="correct-1" value="1">
+                            </label>
+                        </div>
+                        <div class="answer-group">
+                            <input type="text" id="answer-2" placeholder="Risposta 2" required>
+                            <label>
+                                <input type="radio" name="correct-answer" id="correct-2" value="2">
+                            </label>
+                        </div>
+                        <div class="answer-group">
+                            <input type="text" id="answer-3" placeholder="Risposta 3" required>
+                            <label>
+                                <input type="radio" name="correct-answer" id="correct-3" value="3">
+                            </label>
+                        </div>
+                        <div class="answer-group">
+                            <input type="text" id="answer-4" placeholder="Risposta 4" required>
+                            <label>
+                                <input type="radio" name="correct-answer" id="correct-4" value="4">
+                            </label>
+                        </div>
+                    </div>
+                    <button>Aggiungi Domanda</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz-container" class="hidden">
+        <div id="question"></div>
+        <div id="answers" class="grid-answers"></div>
+        <button id="submit-answer">Invia Risposta</button>
+    </div>
+
+    <div id="result" class="hidden"></div>
+    
+    <script type="module" src="./js/routes.js"></script>
+</body>
+</html>

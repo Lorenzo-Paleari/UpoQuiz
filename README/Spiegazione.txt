@@ -1,0 +1,21 @@
+PER L'UTENTE:
+    In questo sito potrà svolgere quiz su diverse materie informatiche.
+    Premendo sulla casella di una materia verranno mostrate 3 domande a scelta multipla,
+    per ogni risposta corretta le verranno assegnate 10 monete, spendibili nell'area personale in cambio di oggetti esclusivi.
+    La barra di navigazione in alto potrà essere usata per accedere, registrarsi e spostarsi fra le varie pagine.
+    Nell'area personale potrà vedere il suo conto e gli oggetti ottenuti,
+    in fondo troverà un tasto che la porterà al catalogo dove potrà vedere tutti gli oggetti ottenibili (filtrabili e ordinabili).
+    Se smarrisce la password non si preoccupi, nella pagina per il login basterà premere su "password dimenticata" per recuperarla.
+
+PER LO SVILUPPATORE:
+    ho commentato tutto il codice per spiegare ogni cosa, come la fa e perchè la fa.
+    backend:
+        auth.js: Gestisce l'autenticazione degli utenti, registrazione, login, logout e controlli di sicurezza.
+        database.js: Gestisce le operazioni del database, come recupero di domande, gestione di monete, oggetti dell'utente...
+        server.js: Configura il server Express, imposta le route principali e avvia l'applicazione.
+    frontend:
+        auth.js: richiede al backend operazioni riguardanti l'autenticazione
+        db.js: richiede al backend operazioni riguardanti il database
+        quiz.js: Implementa la logica del quiz, mostrando domande, gestendo risposte e calcolando punteggi.
+        routes.js: Gestisce la navigazione e le varie pagine dell'applicazione
+        dom.js e navbar.js: create per ridurre il codice in routes.js e creare maggiore modularità

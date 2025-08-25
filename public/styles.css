@@ -1,0 +1,822 @@
+body { /* stile globale */
+    font-family: 'Poppins', sans-serif; /*usa lo stile importato, se non è disponibile uso sans*/
+    margin: 0; /*garantiscono che l'immagine inizi dai bordi dello schermo*/
+    padding: 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), /* sfumatura */
+                url('./immagini/sfondoHome.avif') no-repeat center center fixed; /* centrato e fisso (non si muove con la rotella), no repeat impedisce che crea delle copie per riempire gli spazi*/
+    background-size: cover; /*copre tutto lo schermo*/
+}
+
+.hidden { /*le cose nascoste*/
+    display: none !important; /* ho dovuto mettere !important perchè se no dava la priorità ai display:grid*/
+}
+
+.navbar {
+    background-color: white;
+    padding: 1rem 2rem; /*spaziatura*/
+    display: flex; /*elementi in fila*/
+    justify-content: space-between; /*distribuisce lo spazio*/
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky; /*rimane sempre su schermo, scendendo non va via*/
+    top: 0; /*posizionata in alto*/
+    z-index: 1000; /*sopra gli altri elementi*/
+    max-height: 80px; /*altezza massima*/
+    flex-wrap: wrap; /*se rimpisciolisci vanno su colonne*/
+}
+.navbar-buttons {
+    display: flex; /*in riga*/
+}
+.NomeSito {
+    font-size: 1.5rem; 
+    font-weight: bold; /*grassetto*/
+    color: #333; 
+    text-decoration: none; /* Rimuove la sottolineatura */
+}
+
+.NomeSito i { /* Icona del sito */
+    margin-right: 0.5rem;
+    color: #4CAF50;
+}
+
+.navbar button { /*tutti i bottoni nel div 'navbar' */
+    background-color: transparent;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer; /*se sei sopra cambia cursone*/
+    border-radius: 4px;
+    transition: background-color 0.3s ease;/* Transizione per il colore di sfondo quando ci passi sopra*/
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+}
+
+.navbar button:hover { /* grigio quando passo sopra */
+    background-color: #f0f0f0;
+}
+
+.navbar button i {
+    margin-right: 0.5rem; /* staccare un po l'icona dalla scritta*/
+}
+
+#return-to-quiz-btn {
+    color: #4CAF50;
+}
+
+#Home {
+    padding: 2rem; /* spazio */
+}
+
+#welcome-section {
+    text-align: center; /* test centrato */
+    max-width: 800px; /* dimensione massina */
+    margin: 0 auto 3rem; /*box centrata*/
+    padding: 2rem; /* box benvenuto piu grande*/
+    background-color: rgba(255, 255, 255, 0.9); /*colore sfondo*/
+    border-radius: 10px; /*bordi smussati*/
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+.title {
+    font-size: 2.5rem; 
+    font-weight: 600; /*spessore*/
+    color: #333;
+    text-align: center;
+    margin-bottom: 1rem; /*spaziatura sotto il benvenuto*/
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+#welcome-section p { /*colore e dimensione della scritta "scegli materia" */
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.grid-subjects { /*pulsanti materie*/
+    display: grid; /* LAYOUT A GRIGLIA */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Crea colonne larghe almeno 200px che si espandono fino a occupare lo spazio disponibile. 
+    Il numero di colonne si adatta automaticamente alla larghezza del container. */
+    gap: 2rem;
+    padding: 2rem; 
+    max-width: 1200px; 
+    margin: 0 auto; /* Centra la griglia */
+}
+
+.subject { /*classe per un box materia*/
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* spostatura e modifica dell'ombra piu lenta e elegante,
+    0.3s: durata 
+    ease: cambio velocita lento veloce lento */
+    cursor: pointer;
+    animation: fadeIn 0.5s ease-out forwards; /*animazione di apparizione*/
+    opacity: 0; /*parte da invisibile*/
+}
+
+.subject:hover {
+    transform: translateY(-5px); /* solleva box */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15); /*aumenta ombra*/
+}
+
+/*per fare in modo che sembra che i box si carichino in sequenza*/
+.subject:nth-child(1) { animation-delay: 0.1s; }
+.subject:nth-child(2) { animation-delay: 0.2s; }
+.subject:nth-child(3) { animation-delay: 0.3s; }
+.subject:nth-child(4) { animation-delay: 0.4s; }
+
+/* quiz */
+#quiz-container {
+    max-width: 600px;
+    margin: 2rem auto; /* Centra il contenitore */
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#question {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.grid-answers {
+    display: grid; /* Layout a griglia */
+    grid-template-columns: 1fr; /* 1 colonna */
+    gap: 0.5rem; /* Spazio tra le risposte */
+}
+
+.answer {
+    background-color: #f3f3f3;
+    padding: 1rem; /* Spazio interno */
+    border-radius: 5px; /* Bordo arrotondato */
+    cursor: pointer; /* Cambia il cursore */
+    transition: background-color 0.3s ease; /* Transizione per il colore di sfondo */
+}
+
+.answer:hover { /* Cambia il colore di sfondo quando ci passi sopra */
+    background-color: #e0e0e0;
+}
+
+.answer.selected { /* Risposta selezionata */
+    background-color: #4CAF50; 
+    color: white; 
+}
+
+#submit-answer {
+    background-color: #4CAF50;
+    border: none; 
+    color: white;
+    padding: 0.5rem 1rem; /* Spazio interno */
+    margin-top: 1rem; 
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#submit-answer:hover { 
+    background-color: #45a049; /* un po piu scuro */
+}
+
+#result { /*contenitore*/
+    max-width: 600px;
+    margin: 2rem auto; /* Centra il contenitore */
+    background-color: #ffffff;
+    padding: 2rem; 
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* mostra risultato creato da quiz.js */
+.quiz-title {
+    color: #333;
+    margin-bottom: 1.5rem;
+    margin-top: 0rem;
+}
+.quiz-score {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+.quiz-coins {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 2rem;
+}
+#return-to-subjects-btn { /*fine quiz*/
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* cambio colore quando passo sopra piu fluido */
+}
+#return-to-subjects-btn:hover {
+    background-color: #45a049;
+}
+
+/* login e registrazione */
+#login-form, #register-form {
+    max-width: 400px;
+    margin: 2rem auto;
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#login-form h2, #register-form h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    margin-top: 0rem;
+}
+
+#login-form input, #register-form input { /* Stile caselle input */
+    width: 95%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+
+}
+
+#login-form select, #register-form select {
+    width: 99%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+#register-form select:invalid { /* colore della select prima di selezionare una domanda di sicurezza */
+    color: #666;
+}
+
+#register-form label {
+    display: block;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+#login-form button, #register-form button {
+    width: 100%;
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 0.5rem; /* box non attaccata alla scritta */
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#login-form button:hover, #register-form button:hover {
+    background-color: #45a049; /* un po piu scuro */
+}
+
+/* Area personale */
+#personal-area-content { /* box area personale */
+    width: 80%; /* larghezza */
+    margin: 2rem auto;
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+    display: flex; /* tenere nome e monete affianco alla foto */
+    margin-bottom: 1rem;
+}
+
+#user-name {
+    margin-left: 0.5rem;
+}
+
+.user-avatar {
+    border-radius: 50%; /* cerchio */
+    margin-right: 1rem;
+    width: 120px;
+    height: 120px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+.coin-info {
+    font-size: 1.2rem;
+}
+
+.coin-info i {
+    margin-right: 0.5rem;
+    color: gold;
+    margin-left: 0.5rem;
+}
+
+#shop-button {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    display: inline-flex; /* se no (50) va a capo */
+    align-items: center;
+    gap: 0.5rem; /* spazio tra icona e scritta */
+}
+
+#shop-button:hover {
+    background-color: #45a049;
+}
+
+#shop-button .fa-coins { /* icona moneta */
+    color: #fffffe;
+    font-size: 0.9rem;
+}
+
+/*messaggio di errore*/
+.error-message {
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+    color: #c62828;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+.buyed-message{
+    background-color: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 4px;
+    color: #2e7d32;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+    display: inline-block;
+
+}
+
+.grid-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem; /* Spazio tra gli elementi */
+    padding: 1rem; 
+}
+
+.item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.5rem;
+    text-align: center;
+    transition: transform 0.2s; /* qualsiasi animazione dura 0.2s */
+}
+
+.item:hover { /* quando passo sopra alzo e ombreggio*/
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.item-image {
+    width: 100%;
+    height: 100px;
+    object-fit: contain; /* immagine non si deforma */
+    margin-bottom: 0.5rem;
+}
+
+.item-name {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #333;
+}
+
+.no-items {
+    grid-column: 1 / -1; /* Occupa tutte le colonne */
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+    font-style: italic;
+}
+
+.error {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    color: red;
+}
+
+#user-items-title { /* "i tuoi oggetti" */
+    color: #4CAF50; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-top: 1rem; 
+    margin-bottom: 1rem; 
+    font-weight: bold;
+    border-bottom: 2px solid #4CAF50;
+    padding-bottom: 0.5rem;
+    width: 100%; /* tutta la larghezza */
+    text-align: center;
+}
+
+/*CATALOGO*/
+.catalog-button {
+    background-color: #45a04937;
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    width: 100%;
+    justify-content: center;
+}
+
+.catalog-button:hover {
+    background-color: #45a049;
+}
+
+#catalog-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.catalog-header h2 {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 700; /*grassetto*/
+    color: #2c3e50; /*meno pesante del nero*/
+    text-transform: uppercase;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(45, 157, 44, 0.2);
+    border: 0.5px solid #2e9d2c1e;
+    padding: 10px 20px;
+}
+
+.search-sort-container {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap; /* se non ci sta va a capo */
+}
+
+.search-bar {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.sort-select {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: white;
+    cursor: pointer;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.catalog-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.catalog-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.catalog-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain; /* non si deforma */
+    margin-bottom: 0.5rem;
+}
+
+.catalog-item-name {
+    font-size: 1.1rem;
+    font-weight: 600; /*grassetto*/
+    color: #333;
+    margin: 0;
+}
+
+.catalog-item-quantity {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* AGGIUNGI DOMANDA */
+
+#add-question-btn {
+    position: fixed; /* non scrolla */
+    bottom: 30px; /* distanza dal basso */
+    right: 30px; /* distanza da destra */
+    width: 60px; /* dimensione */
+    height: 60px; /* dimensione */
+    border-radius: 50%; /* cerchio */
+    background-color: #4CAF50;
+    color: white;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease; 
+}
+
+#add-question-btn:hover {
+    background-color: #45a049;
+    transform: scale(1.1); /* ingrandisce */
+}
+
+/* schermata per aggiungere nuova domanda */
+
+#question-modal-overlay { /* scurisce sfondo */
+    position: fixed; /* non scrolla */
+    z-index: 2000; /* sopra tutto */
+    inset: 0; /* occupa tutto lo schermo */
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex; /* colonna centrata*/
+    justify-content: center; /* centro dello schermo */
+    animation: fadeIn 0.3s ease-out;
+}
+
+#add-question-modal { /* blocco bianco */
+    background-color: #fff;
+    padding: 2rem; 
+    border-radius: 12px; 
+    width: 70%;
+    max-width: 650px;
+    position: relative;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.4s ease-out;
+}
+
+.close-modal { /* la x in alto a destra per chiudere il form */
+    position: absolute; /* rispetto al box */
+    top: 10px; 
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #e74c3c;
+}
+
+#new-question-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#new-question-form input, /*input*/
+#new-question-form select,
+#new-question-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#new-question-form input:focus, /* input selezionati*/
+#new-question-form select:focus,
+#new-question-form textarea:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+#new-question-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.answers-container h3 { /* risposte */
+    margin: 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.answer-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.answer-group input {
+    flex: 1;
+}
+
+#new-question-form button {
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#new-question-form button:hover {
+    background-color: #45a049;
+    transform: scale(1.02);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 520px) { /* se lo schermo si riduce troppo rimuovo il testo dai pulsanti navbar */
+    .navbar-buttons button {
+        font-size: 0; 
+    }
+
+    .navbar-buttons button i {
+        font-size: 1.2rem;
+        margin-right: 0;
+    }
+}
+
+
+.forgot-password-link {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.forgot-password-link a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.forgot-password-link a:hover {
+    color: #45a049;
+    text-decoration: underline;
+}
+
+#reset-password-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+#reset-password-modal h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+#reset-password-form,
+#reset-password-form2 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#reset-email {
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+#reset-password-form input,
+#reset-password-form2 input {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#reset-password-form input:focus,
+#reset-password-form2 input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+#security-question-text {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+#reset-password-form button,
+#reset-password-form2 button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#reset-password-form button:hover,
+#reset-password-form2 button:hover {
+    background-color: #45a049;
+}
+

@@ -1,0 +1,10 @@
+Utenti:
+
+    Email: admin@gmail.com
+    Password: admin
+    risposta domanda di sicurezza: Lapo
+
+    Email: prova@gmail.com 
+    Password: prova
+    risposta domanda di sicurezza: jordan
+    
